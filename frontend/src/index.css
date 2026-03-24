@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --parchment: #FAF9F6;
+    --parchment-alt: #F3F0E6;
+    --emerald-dark: #022C22;
+    --emerald: #064E3B;
+    --gold-champagne: #D4AF37;
+    --gold-light: #F3E5AB;
+    --text-secondary: #374151;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--parchment);
+    color: var(--emerald);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+.font-display {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-script {
+    font-family: 'Great Vibes', cursive;
+}
+
+.font-body {
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Fluid typography for names */
+.fluid-title {
+    font-size: clamp(2rem, 8vw, 5rem);
+    line-height: 1.1;
+}
+
+/* Image filter for consistent wedding tone */
+.wedding-image-filter {
+    filter: saturate(1.1) contrast(1.05) sepia(0.1);
+}
+
+/* Gold vignette overlay */
+.gold-vignette {
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(212, 175, 55, 0.15) 100%);
+}
+
+/* Hero gradient overlay */
+.hero-gradient {
+    background: linear-gradient(to top, var(--emerald-dark) 0%, rgba(2, 44, 34, 0.6) 40%, transparent 100%);
+}
+
+/* Mandala pattern overlay */
+.mandala-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%23D4AF37' stroke-width='0.5' opacity='0.1'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23D4AF37' stroke-width='0.5' opacity='0.1'/%3E%3Ccircle cx='50' cy='50' r='20' fill='none' stroke='%23D4AF37' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+}
+
+/* Timeline line */
+.timeline-line {
+    position: relative;
+}
+
+.timeline-line::before {
+    content: '';
+    position: absolute;
+    left: 27px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold-champagne), transparent);
+}
+
+/* Touch-friendly targets */
+.touch-target {
+    min-height: 48px;
+    min-width: 48px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--parchment-alt);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold-champagne);
+    border-radius: 4px;
+}
+
+/* Selection color */
+::selection {
+    background: var(--gold-light);
+    color: var(--emerald-dark);
+}
+
+@layer base {
+    :root {
+        --background: 60 20% 98%;
+        --foreground: 160 70% 13%;
+        --card: 60 20% 98%;
+        --card-foreground: 160 70% 13%;
+        --popover: 60 20% 98%;
+        --popover-foreground: 160 70% 13%;
+        --primary: 160 70% 13%;
+        --primary-foreground: 60 20% 98%;
+        --secondary: 43 70% 52%;
+        --secondary-foreground: 160 70% 13%;
+        --muted: 45 23% 94%;
+        --muted-foreground: 160 30% 30%;
+        --accent: 43 70% 52%;
+        --accent-foreground: 160 70% 13%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 60 20% 98%;
+        --border: 43 30% 70%;
+        --input: 43 30% 70%;
+        --ring: 43 70% 52%;
+        --chart-1: 160 70% 13%;
+        --chart-2: 43 70% 52%;
+        --chart-3: 45 23% 94%;
+        --chart-4: 160 30% 30%;
+        --chart-5: 45 70% 85%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+}

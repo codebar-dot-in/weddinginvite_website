@@ -1,0 +1,149 @@
+{
+  "project_title": "Luxury Dynamic Indian Wedding Invitation Portal",
+  "theme": "light",
+  "aesthetics": "Modern Royal Minimalism",
+  "typography": {
+    "headings": "Playfair Display",
+    "body": "Manrope",
+    "accents": "Great Vibes",
+    "scale": {
+      "hero_title": "text-6xl md:text-8xl lg:text-9xl tracking-tighter font-semibold leading-none",
+      "section_title": "text-4xl md:text-5xl lg:text-6xl tracking-tight font-medium",
+      "body": "text-lg md:text-xl leading-relaxed font-light",
+      "small": "text-xs md:text-sm uppercase tracking-[0.2em] font-medium"
+    },
+    "links": [
+      "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap",
+      "https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap",
+      "https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+    ]
+  },
+  "colors": {
+    "background": {
+      "parchment": "#FAF9F6",
+      "parchment_alt": "#F3F0E6"
+    },
+    "text": {
+      "primary": "#064E3B",
+      "secondary": "#374151",
+      "light": "#FAF9F6",
+      "gold": "#D4AF37"
+    },
+    "brand": {
+      "emerald_dark": "#022C22",
+      "emerald": "#064E3B",
+      "gold_champagne": "#D4AF37",
+      "gold_light": "#F3E5AB"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "card": "shadow-[0_8px_30px_rgb(6,78,59,0.06)]",
+      "floating": "shadow-[0_20px_40px_rgb(6,78,59,0.15)]",
+      "text": "drop-shadow-md"
+    },
+    "borders": {
+      "gold_subtle": "border border-[#D4AF37]/30",
+      "emerald_subtle": "border border-[#064E3B]/10"
+    },
+    "radius": {
+      "arch": "rounded-t-full",
+      "pill": "rounded-full",
+      "card": "rounded-2xl md:rounded-3xl"
+    },
+    "textures": {
+      "instruction": "Use faint Mandala/Jaali SVG patterns as background overlays with opacity-5 or opacity-10. Blend mode multiply."
+    },
+    "filters": {
+      "images": "saturate-[1.1] contrast-[1.05] sepia-[0.1] (warm cohesive look)"
+    }
+  },
+  "layouts": {
+    "container": "w-full max-w-md mx-auto md:max-w-2xl lg:max-w-5xl",
+    "spacing": "py-24 md:py-32 px-6",
+    "hero": "h-[100dvh] relative flex flex-col justify-end pb-24 px-6 overflow-hidden",
+    "bento_timeline": "flex flex-col gap-12 relative before:absolute before:inset-y-0 before:left-[27px] before:w-px before:bg-[#D4AF37]/40"
+  },
+  "components": [
+    {
+      "name": "HeroSection",
+      "description": "Full bleed couple image with soft vignette. Dynamic elegant names, floating music toggle.",
+      "styles": "object-cover absolute inset-0, overlay: bg-gradient-to-t from-[#022C22] via-[#022C22]/40 to-transparent."
+    },
+    {
+      "name": "StoryModule",
+      "description": "Dual arch-shaped photo frames for Bride and Groom with a script '&' divider.",
+      "styles": "Images use rounded-t-[1000px] rounded-b-2xl object-cover h-[350px] md:h-[500px] border-4 border-[#FAF9F6] shadow-xl."
+    },
+    {
+      "name": "EventCard",
+      "description": "Timeline card with event details, dress code badge, and Map CTA.",
+      "styles": "bg-[#FAF9F6] border border-[#D4AF37]/30 p-6 rounded-2xl shadow-sm relative ml-16 before:absolute before:w-4 before:h-4 before:rounded-full before:bg-[#D4AF37] before:-left-[43px] before:top-8."
+    },
+    {
+      "name": "RSVPForm",
+      "description": "Minimalist form for guest count and dietary preferences.",
+      "styles": "Input: h-14 bg-transparent border-b-2 border-[#064E3B]/20 focus:border-[#D4AF37] text-lg. Custom Radio group using large touch-friendly pill shapes."
+    }
+  ],
+  "motion": {
+    "entrance": "Staggered fade up with framer-motion. Use slow spring transition (duration 1.2s, bounce 0.15).",
+    "hover": "Buttons scale up slightly (scale-105) and gain a subtle gold glow box-shadow.",
+    "scroll": "Parallax effect on hero image (scale down slightly on scroll) and subtle upward drift on background elements."
+  },
+  "accessibility": {
+    "touch_targets": "Minimum 48x48px for all interactive elements to accommodate elder guests.",
+    "contrast": "Ensure text over images has sufficient shadow or dark vignette behind it.",
+    "fonts": "Fluid typography to prevent layout breaks on large text scales."
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg",
+        "description": "Sunset silhouette of wedding couple for main hero",
+        "category": "hero"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1610173826014-d131b02d69ca",
+        "description": "Indian bride portrait in red and gold sari",
+        "category": "story_bride"
+      },
+      {
+        "url": "https://images.pexels.com/photos/13803111/pexels-photo-13803111.jpeg",
+        "description": "Indian groom portrait with floral background",
+        "category": "story_groom"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1744891471118-f74c0453cd21",
+        "description": "Brightly decorated event entrance for Mehendi/Sangeet thumbnails",
+        "category": "event_thumbnail_1"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1571388955558-a256de5bbbee",
+        "description": "Mandala/textile pattern for background",
+        "category": "background_texture"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "NOTE: Write all React components as .js (or .jsx if required by the setup), NOT .tsx. Provide the guideline for Javascript, not TypeScript.",
+    "Use framer-motion for smooth entrance animations on scroll. Elements should elegantly fade and slide up.",
+    "Implement lucide-react for iconography (MapPin, Music, VolumeX, CheckCircle, Clock, Calendar).",
+    "DO NOT use generic blue, purple, or standard Tailwind defaults. Stick strictly to the Emerald, Gold, and Parchment color palette defined here.",
+    "Forms must have large inputs (h-14) to cater to elders. Dietary choices should be selectable via large tap targets.",
+    "The Hero text should contrast well against the background; use the heavy emerald dark gradient at the bottom of the hero image to ensure white/gold text readability.",
+    "Embed a generic HTML5 audio element for the music player with a royalty-free wedding track, controlled by a floating circular button at the bottom right.",
+    "Implement Open Graph meta tags (og:title, og:image, og:description) in the document head for WhatsApp sharing.",
+    "DO NOT apply generic card components blindly. Use the specified border and shadow strategies.",
+    "Ensure all code utilizes javascript/JSX (.js extension), avoiding typescript-specific types/interfaces."
+  ],
+  "universal_guidelines": [
+    "Do not center-align paragraphs; left-align them for readability.",
+    "Avoid standard 'Bootstrap' symmetry. Induce slight asymmetry in the layout (e.g., offset the story images slightly).",
+    "Use generous spacing: section paddings should be at least py-24.",
+    "All interactive elements must include a data-testid attribute (e.g., data-testid='music-toggle', data-testid='rsvp-submit').",
+    "Do not use transparent backgrounds for menus or cards; always use a solid color or heavy backdrop blur.",
+    "Components MUST use named exports and Pages MUST use default exports.",
+    "Do not apply global transitions like 'transition: all' as it ruins Framer Motion transforms."
+  ]
+}

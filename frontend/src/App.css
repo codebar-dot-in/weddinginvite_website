@@ -1,0 +1,125 @@
+/* Wedding Invitation App Styles */
+
+/* Arch-shaped image container */
+.arch-image {
+    border-radius: 1000px 1000px 1rem 1rem;
+    object-fit: cover;
+}
+
+/* Event card timeline dot */
+.event-card {
+    position: relative;
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #D4AF37;
+    left: -43px;
+    top: 32px;
+    box-shadow: 0 0 0 4px #FAF9F6, 0 0 0 6px rgba(212, 175, 55, 0.3);
+}
+
+/* Music player button pulse animation */
+@keyframes pulse-gold {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 12px rgba(212, 175, 55, 0);
+    }
+}
+
+.music-pulse {
+    animation: pulse-gold 2s infinite;
+}
+
+/* Floating animation for decorative elements */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Gold shimmer effect */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.gold-shimmer {
+    background: linear-gradient(90deg, #D4AF37 0%, #F3E5AB 50%, #D4AF37 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Countdown timer styling */
+.countdown-box {
+    background: rgba(2, 44, 34, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* Form input focus states */
+.wedding-input:focus {
+    outline: none;
+    border-color: #D4AF37;
+}
+
+/* Radio button custom styling */
+.dietary-radio {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(6, 78, 59, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dietary-radio:checked {
+    border-color: #D4AF37;
+    background: radial-gradient(circle, #D4AF37 40%, transparent 50%);
+}
+
+/* Button hover effects */
+.wedding-btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wedding-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+.wedding-btn:active {
+    transform: scale(0.98);
+}
+
+/* Section divider */
+.section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+}
+
+/* Jaali pattern overlay */
+.jaali-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23D4AF37' stroke-width='0.3' opacity='0.08'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='%23D4AF37' stroke-width='0.3' opacity='0.08'/%3E%3C/svg%3E");
+}
