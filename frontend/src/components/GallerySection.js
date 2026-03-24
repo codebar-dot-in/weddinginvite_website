@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 const galleryImages = [
@@ -54,6 +54,18 @@ export const GallerySection = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  // Left column drifts down→up, right column drifts up→down, center stays
+  const col1Y = useTransform(scrollYProgress, [0, 1], [80, -80]);
+  const col2Y = useTransform(scrollYProgress, [0, 1], [0, 0]);
+  const col3Y = useTransform(scrollYProgress, [0, 1], [-80, 80]);
+
+  // Split images into 3 columns
+  const col1 = galleryImages.filter((_, i) => i % 3 === 0);
+  const col2 = galleryImages.filter((_, i) => i % 3 === 1);
+  const col3 = galleryImages.filter((_, i) => i % 3 === 2);
+
   const openLightbox = (image, index) => {
     setSelectedImage(image);
     setCurrentIndex(index);
@@ -102,6 +114,7 @@ export const GallerySection = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="gallery"
       data-testid="gallery-section"
       className="relative bg-[#F8F7F4] py-14 md:py-20 px-6 overflow-hidden"
@@ -127,31 +140,44 @@ export const GallerySection = () => {
           </div>
         </motion.div>
 
-        {/* Photo Grid - Uniform 3-column grid, no empty blocks */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-3 gap-2 md:gap-3"
-        >
-          {galleryImages.map((image, index) => (
+        {/* Photo Grid — 3 parallax columns at different speeds */}
+        <div className="grid grid-cols-3 gap-2 md:gap-3 items-start">
+          {[
+            { images: col1, yVal: col1Y, colIndex: 0 },
+            { images: col2, yVal: col2Y, colIndex: 1 },
+            { images: col3, yVal: col3Y, colIndex: 2 },
+          ].map(({ images, yVal, colIndex }) => (
             <motion.div
-              key={image.id}
-              variants={itemVariants}
-              className="aspect-square cursor-pointer overflow-hidden rounded-sm"
-              onClick={() => openLightbox(image, index)}
-              data-testid={`gallery-image-${image.id}`}
+              key={colIndex}
+              style={{ y: yVal }}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-50px' }}
+              variants={containerVariants}
+              className="flex flex-col gap-2 md:gap-3"
             >
-              <img
-                src={image.url}
-                alt="Gallery photo"
-                className="w-full h-full object-cover object-top wedding-image-filter hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-              />
+              {images.map((image) => {
+                const globalIndex = galleryImages.indexOf(image);
+                return (
+                  <motion.div
+                    key={image.id}
+                    variants={itemVariants}
+                    className="aspect-square cursor-pointer overflow-hidden rounded-sm"
+                    onClick={() => openLightbox(image, globalIndex)}
+                    data-testid={`gallery-image-${image.id}`}
+                  >
+                    <img
+                      src={image.url}
+                      alt="Gallery photo"
+                      className="w-full h-full object-cover object-top wedding-image-filter hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  </motion.div>
+                );
+              })}
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Quote Section */}
         <motion.div

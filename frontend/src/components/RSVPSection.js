@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Send, CheckCircle, User, Users, Utensils } from 'lucide-react';
 import { weddingConfig } from '../config/weddingData';
 
@@ -55,14 +55,19 @@ export const RSVPSection = () => {
 
   const { couple } = weddingConfig;
 
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  const bgPatternY = useTransform(scrollYProgress, [0, 1], [0, -80]);
+
   return (
     <section
+      ref={sectionRef}
       id="rsvp"
       data-testid="rsvp-section"
       className="relative bg-[#022C22] py-14 md:py-20 px-6 overflow-hidden"
     >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 mandala-pattern opacity-10" />
+      {/* Background Pattern — slow parallax layer */}
+      <motion.div className="absolute inset-0 mandala-pattern opacity-20" style={{ y: bgPatternY }} />
 
       <div className="relative max-w-2xl mx-auto">
         {/* Section Title */}

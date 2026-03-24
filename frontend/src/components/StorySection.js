@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { CalendarPlus } from 'lucide-react';
 import { weddingConfig } from '../config/weddingData';
 
@@ -18,8 +19,20 @@ export const StorySection = () => {
       `&dates=${fmt(start)}/${fmt(end)}` +
       `&location=${encodeURIComponent(ceremony.venueAddress)}` +
       `&details=${encodeURIComponent(ceremony.description)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    if (window.innerWidth >= 1024) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = url;
+    }
   };
+
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  // Bride floats down→up, groom up→down as section crosses viewport
+  const brideY = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const groomY = useTransform(scrollYProgress, [0, 1], [-60, 60]);
+  // Background jaali pattern drifts up slowly
+  const bgPatternY = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -46,12 +59,13 @@ export const StorySection = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="our-story"
       data-testid="story-section"
       className="relative bg-[#F3F0E6] pt-14 pb-8 md:pt-20 md:pb-10 px-6 overflow-hidden"
     >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 jaali-pattern opacity-30" />
+      {/* Background Pattern — slow parallax layer */}
+      <motion.div className="absolute inset-0 jaali-pattern opacity-30" style={{ y: bgPatternY }} />
 
       <div className="relative max-w-5xl mx-auto">
         {/* Section Title */}
@@ -88,6 +102,7 @@ export const StorySection = () => {
           className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12"
         >
           {/* Bride */}
+          <motion.div style={{ y: brideY }}>
           <motion.div variants={itemVariants} className="flex flex-col items-center gap-4">
             <div className="bg-white p-3 md:p-4 shadow-[0_15px_50px_rgba(0,0,0,0.12)] rounded-sm">
               <div className="w-[240px] h-[320px] md:w-[260px] md:h-[340px] overflow-hidden">
@@ -109,6 +124,7 @@ export const StorySection = () => {
               </p>
             </div>
           </motion.div>
+          </motion.div>
 
           {/* Ampersand */}
           <motion.div variants={itemVariants}>
@@ -121,6 +137,7 @@ export const StorySection = () => {
           </motion.div>
 
           {/* Groom */}
+          <motion.div style={{ y: groomY }}>
           <motion.div variants={itemVariants} className="flex flex-col items-center gap-4">
             <div className="bg-white p-3 md:p-4 shadow-[0_15px_50px_rgba(0,0,0,0.12)] rounded-sm">
               <div className="w-[240px] h-[320px] md:w-[260px] md:h-[340px] overflow-hidden">
@@ -141,6 +158,7 @@ export const StorySection = () => {
                 The Groom
               </p>
             </div>
+          </motion.div>
           </motion.div>
         </motion.div>
 

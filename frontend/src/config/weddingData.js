@@ -20,7 +20,7 @@ export const weddingConfig = {
 
   // Hero Section
   hero: {
-    backgroundImage: "/hero.jpg",
+    backgroundImage: "https://assets.vogue.in/photos/69a1aaeb0ae23a15bb32827e/master/w_1280,c_limit/IMG_4933.JPG.jpeg",
     tagline: "Together Forever",
     hashtag: "#PriyaWedsArjun"
   },

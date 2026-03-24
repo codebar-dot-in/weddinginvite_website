@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Music, VolumeX, ChevronDown } from 'lucide-react';
 import { weddingConfig } from '../config/weddingData';
 
@@ -52,27 +52,40 @@ export const HeroSection = () => {
 
   const { couple, hero } = weddingConfig;
 
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 1024);
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth < 1024);
+    window.addEventListener('resize', handler);
+    return () => window.removeEventListener('resize', handler);
+  }, []);
+
+  const { scrollY } = useScroll();
+  const bgY = useTransform(scrollY, [0, 800], [0, 160]);
+  const contentY = useTransform(scrollY, [0, 800], [0, -60]);
+
   return (
-    <section 
-      data-testid="hero-section" 
-      className="relative h-[100dvh] w-full overflow-hidden flex flex-col justify-end"
+    <section
+      data-testid="hero-section"
+      className="relative h-[100svh] w-full overflow-hidden flex flex-col justify-end"
     >
-      {/* Background Image */}
-      <div className="absolute inset-0">
+      {/* Background Image — parallax on desktop only */}
+      <motion.div
+        className="absolute left-0 right-0"
+        style={{ top: isMobile ? 0 : '-20%', bottom: isMobile ? 0 : '-20%', y: isMobile ? 0 : bgY }}
+      >
         <img
           src={hero.backgroundImage}
           alt="Wedding couple"
           className="w-full h-full object-cover wedding-image-filter md:object-[center_20%]"
           loading="eager"
         />
-        {/* Gold Vignette */}
-        <div className="absolute inset-0 gold-vignette" />
-        {/* Dark Gradient Overlay for text readability */}
-        <div className="absolute inset-0 hero-gradient" />
-      </div>
+      </motion.div>
 
-      {/* Mandala Pattern Overlay */}
-      <div className="absolute inset-0 mandala-pattern opacity-30 pointer-events-none" />
+      {/* Gold Vignette — stays fixed to section */}
+      <div className="absolute inset-0 gold-vignette" />
+      {/* Dark Gradient Overlay — stays fixed to section */}
+      <div className="absolute inset-0 hero-gradient" />
+
 
       {/* Music Toggle Button */}
       <motion.button
@@ -96,8 +109,8 @@ export const HeroSection = () => {
         preload="none"
       />
 
-      {/* Hero Content */}
-      <div className="relative z-10 px-6 pb-8 md:pb-16 text-center">
+      {/* Hero Content — parallax on desktop only */}
+      <motion.div className="relative z-10 px-6 pb-8 md:pb-16 text-center" style={{ y: isMobile ? 0 : contentY }}>
         {/* We're Getting Married */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -186,7 +199,7 @@ export const HeroSection = () => {
         >
           <ChevronDown className="w-8 h-8 text-[#D4AF37]" />
         </motion.button>
-      </div>
+      </motion.div>
     </section>
   );
 };

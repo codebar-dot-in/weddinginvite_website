@@ -1,9 +1,15 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Calendar, Clock, MapPin, Shirt } from 'lucide-react';
 import { weddingConfig } from '../config/weddingData';
 
 export const EventsTimeline = () => {
   const { events } = weddingConfig;
+
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  // Mandala bg drifts up slowly as section passes viewport
+  const bgPatternY = useTransform(scrollYProgress, [0, 1], [0, -80]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -16,30 +22,23 @@ export const EventsTimeline = () => {
     }
   };
 
-  const cardVariants = {
-    hidden: { opacity: 0, x: -30 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        duration: 0.7,
-        ease: [0.25, 0.46, 0.45, 0.94]
-      }
-    }
-  };
-
   const openGoogleMaps = (maplocation) => {
-    window.open(maplocation, '_blank', 'noopener,noreferrer');
+    if (window.innerWidth >= 1024) {
+      window.open(maplocation, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = maplocation;
+    }
   };
 
   return (
     <section
+      ref={sectionRef}
       id="events"
       data-testid="events-section"
       className="relative bg-[#F3F0E6] pt-8 pb-14 md:pt-10 md:pb-20 px-6 overflow-hidden"
     >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 mandala-pattern opacity-20" />
+      {/* Background Pattern — slow parallax layer */}
+      <motion.div className="absolute inset-0 mandala-pattern opacity-30" style={{ y: bgPatternY }} />
 
       <div className="relative max-w-3xl mx-auto">
         {/* Section Title */}
@@ -69,7 +68,10 @@ export const EventsTimeline = () => {
           {events.map((event, index) => (
             <motion.div
               key={event.id}
-              variants={cardVariants}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94], delay: index * 0.1 }}
               className="event-card ml-16 mb-12 last:mb-0"
             >
               <div 
