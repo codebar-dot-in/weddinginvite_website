@@ -99,7 +99,7 @@ export const StorySection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12"
+          className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 mb-20 md:mb-0"
         >
           {/* Bride */}
           <motion.div style={{ y: brideY }}>

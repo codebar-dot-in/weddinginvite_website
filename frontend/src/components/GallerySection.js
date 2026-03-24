@@ -40,7 +40,7 @@ const galleryImages = [
   },
   {
     id: 8,
-    url: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80",
+    url: "https://assets.vogue.in/photos/69a1aad07858d87cceea9c5a/3:4/w_2240,c_limit/IMG_4918.JPG.jpeg",
     size: "normal"
   },
   {
