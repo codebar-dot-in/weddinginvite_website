@@ -81,9 +81,7 @@ export const HeroSection = () => {
         />
       </motion.div>
 
-      {/* Gold Vignette — stays fixed to section */}
-      <div className="absolute inset-0 gold-vignette" />
-      {/* Dark Gradient Overlay — stays fixed to section */}
+      {/* Dark Gradient Overlay — bottom only, for text readability */}
       <div className="absolute inset-0 hero-gradient" />
 
 
@@ -110,17 +108,9 @@ export const HeroSection = () => {
       />
 
       {/* Hero Content — parallax on desktop only */}
-      <motion.div className="relative z-10 px-6 pb-8 md:pb-16 text-center" style={{ y: isMobile ? 0 : contentY }}>
+      <motion.div className="relative z-10 px-6 pb-8 md:pb-4 text-center" style={{ y: isMobile ? 0 : contentY }}>
         {/* We're Getting Married */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="font-body text-xs md:text-sm uppercase tracking-[0.3em] text-[#F3E5AB] mb-4"
-        >
-          We're Getting Married
-        </motion.p>
-
+       
         {/* Couple Names */}
         <motion.h1
           data-testid="couple-names"
@@ -135,6 +125,15 @@ export const HeroSection = () => {
           </span>
           {couple.groom.name}
         </motion.h1>
+
+ <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="font-body font-bold text-xs md:text-sm uppercase tracking-[0.7em] text-[#F3E5AB] mb-4"
+        >
+          We're Getting Married
+        </motion.p>
 
         {/* Tagline */}
         <motion.p

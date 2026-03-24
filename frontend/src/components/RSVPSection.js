@@ -48,7 +48,6 @@ export const RSVPSection = () => {
   };
 
   const dietaryOptions = [
-    { value: 'jain', label: 'Jain' },
     { value: 'veg', label: 'Vegetarian' },
     { value: 'nonveg', label: 'Non-Vegetarian' }
   ];

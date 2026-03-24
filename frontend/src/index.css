@@ -55,17 +55,17 @@ body {
 
 /* Image filter for consistent wedding tone */
 .wedding-image-filter {
-    filter: saturate(1.1) contrast(1.05) sepia(0.1);
+    filter: none;
 }
 
 /* Gold vignette overlay */
 .gold-vignette {
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(212, 175, 55, 0.15) 100%);
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(212, 175, 55, 0.08) 100%);
 }
 
-/* Hero gradient overlay */
+/* Hero gradient overlay — neutral dark for text readability, no green */
 .hero-gradient {
-    background: linear-gradient(to top, var(--emerald-dark) 0%, rgba(2, 44, 34, 0.6) 40%, transparent 50%);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.25) 45%, transparent 70%);
 }
 
 /* Mandala pattern overlay — opacity controlled per-component via Tailwind */

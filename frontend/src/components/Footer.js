@@ -77,7 +77,15 @@ export const Footer = () => {
         >
           Made with
           <Heart className="w-4 h-4 text-[#D4AF37] fill-[#D4AF37]" />
-          for our special day
+          for our special day by{' '}
+          <a
+            href="https://www.codebar.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#D4AF37] hover:text-[#064E3B] transition-colors underline underline-offset-2"
+          >
+            codebar
+          </a>
         </motion.p>
       </div>
     </footer>
